@@ -1,0 +1,33 @@
+# Parameters for the quad_controller node. Every value is a float -> always write a decimal point.
+quad_controller:
+  ros__parameters:
+    rate_hz: 50.0
+    cmd_timeout: 0.5
+    startup_wait: 3.0
+
+    # body pose
+    stand_height: 0.1407
+    sit_height: 0.085
+    height_transition_time: 2.5
+    startup_time: 3.0
+    start_mode: "stand"
+    # feet shift forward(+)/back(-) in metres. The rear legs were overloaded -> move the feet
+    # BACK under the real centre of mass. Tune in 5 mm steps (see below).
+    stance_x_shift: -0.015
+
+    # trot (the values that worked with your hand supporting the rear)
+    gait_period: 1.0
+    duty_factor: 0.65
+    step_height: 0.025
+    rear_step_scale: 1.0
+    max_step_length: 0.06
+
+    # limits
+    max_vx: 0.08
+    max_vy: 0.0
+    max_wz: 0.25
+    max_lin_accel: 0.3
+    max_ang_accel: 1.0
+    cmd_deadband: 0.0
+
+    knee_lead: 0.0

@@ -1,0 +1,59 @@
+# ============================================================================
+#  payload.yaml -- extra things bolted onto the robot body (base_link)
+# ============================================================================
+# The CAD URDF (urdf/quadruped_cad.urdf) has the body, 4 legs, the knee linkages and
+# 8 servos at an ASSUMED 0.165 kg each (bare robot = 8.38 kg; printed parts counted
+# as SOLID PLA, so the real robot is probably lighter -- weigh it and correct here).
+# Everything listed below is added on top, as a solid box fixed to base_link.
+#
+# Who reads this file?
+#   * quad_controller  -> recomputes the centre of mass, feet are re-centred under it.
+#   * hardware_bridge  -> (geometry only, no mass needed)
+#   * export_urdf      -> writes the sim URDF + payload for Isaac Sim.
+#   * check_robot      -> mass / COM / torque report.
+#
+# HOW TO ADD SOMETHING:  copy a block, set mass / xyz / size, then
+#   colcon build --packages-select QuadPkg       (Isaac: ros2 run QuadPkg export_urdf, re-import)
+#
+# Coordinates: base_link frame, metres:   +X = FORWARD, +Y = LEFT, +Z = UP
+#   body shell spans roughly  X -0.338..+0.338,  Y -0.144..+0.144,  Z -0.005..+0.165
+#   hip axes at               X +0.165 (front) / -0.203 (rear),  Y +-0.157,  Z 0.060
+#   the middle between the 4 hips is (-0.019, 0, 0.060).
+#
+# CORRECTION FOR THE NEW SERVOS: the CAD counts 0.165 kg per servo (60 kg-cm class).
+# If your 160 kg-cm servos are heavier, add the difference with `servo_mass_correction`
+# below (8 x (real - 0.165) kg, spread over the 8 servo positions ~ centre of the body).
+# ============================================================================
+
+payload:
+
+  - name: battery
+    enabled: true
+    mass: 0.65
+    xyz: [-0.019, 0.0, 0.025]
+    size: [0.140, 0.045, 0.035]
+
+  - name: jetson
+    enabled: true
+    mass: 0.65
+    xyz: [-0.019, 0.0, 0.080]
+    size: [0.100, 0.080, 0.035]
+
+  - name: wiring_buffer
+    enabled: true
+    mass: 0.70                 # wires, ESP32 + PCA9685 boards, BEC/regulator, screws, margin
+    xyz: [-0.019, 0.0, 0.050]
+    size: [0.400, 0.200, 0.080]
+
+  - name: servo_mass_correction
+    enabled: false             # set true and put 8 x (your servo mass - 0.165) here
+    mass: 0.40                 # e.g. 0.215 kg servos -> 8 x 0.05 = 0.40 kg
+    xyz: [-0.019, 0.0, 0.045]
+    size: [0.400, 0.280, 0.060]
+
+  # ---- example for later -------------------------------------------------------
+  # - name: lidar
+  #   enabled: true
+  #   mass: 0.17
+  #   xyz: [0.10, 0.0, 0.190]
+  #   size: [0.07, 0.07, 0.06]

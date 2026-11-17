@@ -1,0 +1,626 @@
+<?xml version="1.0"?>
+<robot name="quadruped">
+  <!-- Generated from chasis_asm.stp (Creo, mm). Frame: x forward (+Y CAD), y left (+Z CAD), z up (+X CAD). Zero pose = pose in STEP.
+       Mass/inertia: ASSUMED densities (printed 1.24, Al 2.70, steel 7.85 g/cc; servo 0.165 kg each). Inertia is about the COM, in the link frame.
+       Joint limits/velocity are PLACEHOLDERS. Each leg contains 2 closed kinematic loops that URDF cannot express; see the LOOP comments near each leg. -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.00368821 4.47083e-05 0.0544368" rpy="0 0 0"/>
+      <mass value="6.98295"/>
+      <inertia ixx="0.0807524" ixy="-0.000269965" ixz="-0.000287114" iyy="0.266523" iyz="-3.19815e-05" izz="0.31474"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/base_link.stl"/></geometry>
+      <material name="base_link_mat"><color rgba="0.55 0.58 0.62 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/base_link.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="fl_thigh">
+    <inertial>
+      <origin xyz="-0.0420422 -0.00585539 -0.0326352" rpy="0 0 0"/>
+      <mass value="0.0905586"/>
+      <inertia ixx="0.000102853" ixy="6.58295e-06" ixz="-0.000118336" iyy="0.000262103" iyz="5.10875e-06" izz="0.000163533"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/fl_thigh.stl"/></geometry>
+      <material name="fl_thigh_mat"><color rgba="0.90 0.45 0.10 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/fl_thigh.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="fl_shin">
+    <inertial>
+      <origin xyz="0.0318912 -0.00121696 -0.0540651" rpy="0 0 0"/>
+      <mass value="0.143855"/>
+      <inertia ixx="0.000304832" ixy="9.16465e-06" ixz="0.000220267" iyy="0.000483606" iyz="-1.52589e-05" izz="0.000203355"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/fl_shin.stl"/></geometry>
+      <material name="fl_shin_mat"><color rgba="0.15 0.45 0.85 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/fl_shin.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="fl_bellcrank">
+    <inertial>
+      <origin xyz="0.00585051 -0.000462264 0.0158677" rpy="0 0 0"/>
+      <mass value="0.0445304"/>
+      <inertia ixx="9.35958e-06" ixy="-1.2132e-08" ixz="4.73009e-07" iyy="2.3254e-05" iyz="-5.36195e-08" izz="1.54766e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/fl_bellcrank.stl"/></geometry>
+      <material name="fl_bellcrank_mat"><color rgba="0.20 0.70 0.35 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/fl_bellcrank.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="fl_conrod">
+    <inertial>
+      <origin xyz="-0.0648168 5.18988e-05 -0.042358" rpy="0 0 0"/>
+      <mass value="0.035818"/>
+      <inertia ixx="3.01862e-05" ixy="-7.25956e-07" ixz="-4.36687e-05" iyy="9.81047e-05" iyz="-4.74437e-07" izz="6.84665e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/fl_conrod.stl"/></geometry>
+      <material name="fl_conrod_mat"><color rgba="0.75 0.20 0.20 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/fl_conrod.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="fl_crank">
+    <inertial>
+      <origin xyz="0.00786435 0.000418955 0.0040361" rpy="0 0 0"/>
+      <mass value="0.0061236"/>
+      <inertia ixx="2.44617e-07" ixy="-4.0558e-08" ixz="-2.82775e-07" iyy="8.47234e-07" iyz="-2.03782e-08" izz="6.62494e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/fl_crank.stl"/></geometry>
+      <material name="fl_crank_mat"><color rgba="0.80 0.80 0.80 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/fl_crank.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="fl_coupler">
+    <inertial>
+      <origin xyz="-0.0218866 -0.00704729 0.0165521" rpy="0 0 0"/>
+      <mass value="0.0124069"/>
+      <inertia ixx="2.74474e-06" ixy="2.04918e-07" ixz="2.90651e-06" iyy="6.6468e-06" iyz="-1.54981e-07" izz="4.38952e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/fl_coupler.stl"/></geometry>
+      <material name="fl_coupler_mat"><color rgba="0.60 0.35 0.75 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/fl_coupler.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="fr_thigh">
+    <inertial>
+      <origin xyz="-0.011767 0.0053569 -0.0625617" rpy="0 0 0"/>
+      <mass value="0.10151"/>
+      <inertia ixx="0.000336328" ixy="-1.85793e-06" ixz="-6.09976e-05" iyy="0.000353816" iyz="-9.88188e-06" izz="2.33174e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/fr_thigh.stl"/></geometry>
+      <material name="fr_thigh_mat"><color rgba="0.90 0.45 0.10 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/fr_thigh.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="fr_shin">
+    <inertial>
+      <origin xyz="0.0506754 0.00569346 -0.0249632" rpy="0 0 0"/>
+      <mass value="0.153209"/>
+      <inertia ixx="9.23209e-05" ixy="-2.96575e-05" ixz="0.000170115" iyy="0.000576402" iyz="1.42381e-05" izz="0.000514528"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/fr_shin.stl"/></geometry>
+      <material name="fr_shin_mat"><color rgba="0.15 0.45 0.85 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/fr_shin.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="fr_bellcrank">
+    <inertial>
+      <origin xyz="-0.00635252 0.00458167 0.0162121" rpy="0 0 0"/>
+      <mass value="0.0534841"/>
+      <inertia ixx="1.11957e-05" ixy="-9.02179e-07" ixz="-2.83914e-06" iyy="2.68167e-05" iyz="-6.44838e-08" izz="1.85005e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/fr_bellcrank.stl"/></geometry>
+      <material name="fr_bellcrank_mat"><color rgba="0.20 0.70 0.35 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/fr_bellcrank.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="fr_conrod">
+    <inertial>
+      <origin xyz="-0.0205985 -5.38862e-05 -0.0746411" rpy="0 0 0"/>
+      <mass value="0.035818"/>
+      <inertia ixx="9.02599e-05" ixy="2.3066e-07" ixz="-2.4449e-05" iyy="9.81047e-05" iyz="8.36001e-07" izz="8.39287e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/fr_conrod.stl"/></geometry>
+      <material name="fr_conrod_mat"><color rgba="0.75 0.20 0.20 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/fr_conrod.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="fr_crank">
+    <inertial>
+      <origin xyz="0.00498198 -0.000420943 0.00729915" rpy="0 0 0"/>
+      <mass value="0.0061236"/>
+      <inertia ixx="5.85875e-07" ixy="2.52853e-08" ixz="-3.25744e-07" iyy="8.47234e-07" iyz="3.76945e-08" izz="3.21236e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/fr_crank.stl"/></geometry>
+      <material name="fr_crank_mat"><color rgba="0.80 0.80 0.80 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/fr_crank.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="fr_coupler">
+    <inertial>
+      <origin xyz="-0.022016 0.0070453 0.0163927" rpy="0 0 0"/>
+      <mass value="0.0124069"/>
+      <inertia ixx="2.7007e-06" ixy="-2.06088e-07" ixz="2.89369e-06" iyy="6.6468e-06" iyz="1.53421e-07" izz="4.43356e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/fr_coupler.stl"/></geometry>
+      <material name="fr_coupler_mat"><color rgba="0.60 0.35 0.75 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/fr_coupler.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="rl_thigh">
+    <inertial>
+      <origin xyz="-0.042043 -0.00591186 -0.032643" rpy="0 0 0"/>
+      <mass value="0.0905586"/>
+      <inertia ixx="0.000102864" ixy="6.34136e-06" ixz="-0.000118352" iyy="0.000262123" iyz="4.93052e-06" izz="0.000163503"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/rl_thigh.stl"/></geometry>
+      <material name="rl_thigh_mat"><color rgba="0.90 0.45 0.10 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/rl_thigh.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="rl_shin">
+    <inertial>
+      <origin xyz="0.0319002 -0.00115086 -0.0540585" rpy="0 0 0"/>
+      <mass value="0.143855"/>
+      <inertia ixx="0.000304749" ixy="8.89595e-06" ixz="0.000220303" iyy="0.000483634" iyz="-1.49245e-05" izz="0.000203411"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/rl_shin.stl"/></geometry>
+      <material name="rl_shin_mat"><color rgba="0.15 0.45 0.85 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/rl_shin.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="rl_bellcrank">
+    <inertial>
+      <origin xyz="0.0058188 -0.000466303 0.015866" rpy="0 0 0"/>
+      <mass value="0.0445304"/>
+      <inertia ixx="9.35953e-06" ixy="-3.31488e-08" ixz="4.72313e-07" iyy="2.32539e-05" iyz="-5.29065e-08" izz="1.54768e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/rl_bellcrank.stl"/></geometry>
+      <material name="rl_bellcrank_mat"><color rgba="0.20 0.70 0.35 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/rl_bellcrank.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="rl_conrod">
+    <inertial>
+      <origin xyz="-0.0648223 4.94862e-05 -0.0423704" rpy="0 0 0"/>
+      <mass value="0.035818"/>
+      <inertia ixx="3.01996e-05" ixy="-8.28642e-07" ixz="-4.36728e-05" iyy="9.81023e-05" iyz="-5.4061e-07" izz="6.84555e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/rl_conrod.stl"/></geometry>
+      <material name="rl_conrod_mat"><color rgba="0.75 0.20 0.20 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/rl_conrod.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="rl_crank">
+    <inertial>
+      <origin xyz="0.00785452 0.000415512 0.00402951" rpy="0 0 0"/>
+      <mass value="0.0061236"/>
+      <inertia ixx="2.44812e-07" ixy="-4.14669e-08" ixz="-2.82797e-07" iyy="8.4711e-07" iyz="-2.08113e-08" izz="6.62423e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/rl_crank.stl"/></geometry>
+      <material name="rl_crank_mat"><color rgba="0.80 0.80 0.80 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/rl_crank.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="rl_coupler">
+    <inertial>
+      <origin xyz="-0.0218969 -0.00701861 0.0165557" rpy="0 0 0"/>
+      <mass value="0.0124069"/>
+      <inertia ixx="2.74339e-06" ixy="1.99031e-07" ixz="2.90654e-06" iyy="6.64741e-06" iyz="-1.50558e-07" izz="4.39026e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/rl_coupler.stl"/></geometry>
+      <material name="rl_coupler_mat"><color rgba="0.60 0.35 0.75 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/rl_coupler.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="rr_thigh">
+    <inertial>
+      <origin xyz="-0.0237668 0.00536242 -0.0590569" rpy="0 0 0"/>
+      <mass value="0.10151"/>
+      <inertia ixx="0.00030101" ixy="-3.75274e-06" ixz="-0.000116303" iyy="0.000353808" iyz="-9.32848e-06" izz="5.86289e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/rr_thigh.stl"/></geometry>
+      <material name="rr_thigh_mat"><color rgba="0.90 0.45 0.10 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/rr_thigh.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="rr_shin">
+    <inertial>
+      <origin xyz="0.0442606 0.00569898 -0.0351045" rpy="0 0 0"/>
+      <mass value="0.153209"/>
+      <inertia ixx="0.000181372" ixy="-2.59821e-05" ixz="0.000242088" iyy="0.000576402" iyz="2.01797e-05" izz="0.000425477"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/rr_shin.stl"/></geometry>
+      <material name="rr_shin_mat"><color rgba="0.15 0.45 0.85 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/rr_shin.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="rr_bellcrank">
+    <inertial>
+      <origin xyz="-0.00265898 0.00458719 0.0172086" rpy="0 0 0"/>
+      <mass value="0.0534841"/>
+      <inertia ixx="1.03337e-05" ixy="-8.94476e-07" ixz="-1.01062e-06" iyy="2.68167e-05" iyz="1.34185e-07" izz="1.93625e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/rr_bellcrank.stl"/></geometry>
+      <material name="rr_bellcrank_mat"><color rgba="0.20 0.70 0.35 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/rr_bellcrank.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="rr_conrod">
+    <inertial>
+      <origin xyz="-0.0348044 -4.83717e-05 -0.0691652" rpy="0 0 0"/>
+      <mass value="0.035818"/>
+      <inertia ixx="7.77344e-05" ixy="3.89864e-07" ixz="-3.82921e-05" iyy="9.81047e-05" iyz="7.74667e-07" izz="2.09183e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/rr_conrod.stl"/></geometry>
+      <material name="rr_conrod_mat"><color rgba="0.75 0.20 0.20 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/rr_conrod.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="rr_crank">
+    <inertial>
+      <origin xyz="0.00641376 -0.000415428 0.00607959" rpy="0 0 0"/>
+      <mass value="0.0061236"/>
+      <inertia ixx="4.39282e-07" ixy="3.26894e-08" ixz="-3.51303e-07" iyy="8.47234e-07" iyz="3.14901e-08" izz="4.67829e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/rr_crank.stl"/></geometry>
+      <material name="rr_crank_mat"><color rgba="0.80 0.80 0.80 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/rr_crank.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="rr_coupler">
+    <inertial>
+      <origin xyz="-0.021954 0.00705082 0.0164768" rpy="0 0 0"/>
+      <mass value="0.0124069"/>
+      <inertia ixx="2.72289e-06" ixy="-2.05499e-07" ixz="2.90024e-06" iyy="6.6468e-06" iyz="1.5421e-07" izz="4.41136e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/rr_coupler.stl"/></geometry>
+      <material name="rr_coupler_mat"><color rgba="0.60 0.35 0.75 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/rr_coupler.stl"/></geometry>
+    </collision>
+  </link>
+  <!-- ===== leg fl ===== -->
+  <joint name="fl_hip" type="revolute">
+    <parent link="base_link"/>
+    <child link="fl_thigh"/>
+    <origin xyz="0.16574 0.15698 0.06002" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="5.88" velocity="6.0"/>
+  </joint>
+  <joint name="fl_knee" type="revolute">
+    <parent link="fl_thigh"/>
+    <child link="fl_shin"/>
+    <origin xyz="-0.11851 -0.00155 -0.09197" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1416" upper="3.1416" effort="0.0" velocity="10.0"/>
+  </joint>
+  <joint name="fl_drive" type="revolute">
+    <parent link="base_link"/>
+    <child link="fl_crank"/>
+    <origin xyz="0.20375 0.14283 0.03022" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="5.88" velocity="6.0"/>
+  </joint>
+  <joint name="fl_bellcrank_pivot" type="revolute">
+    <parent link="base_link"/>
+    <child link="fl_bellcrank"/>
+    <origin xyz="0.16574 0.16793 0.06002" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1416" upper="3.1416" effort="0.0" velocity="10.0"/>
+  </joint>
+  <joint name="fl_conrod_pin" type="revolute">
+    <parent link="fl_bellcrank"/>
+    <child link="fl_conrod"/>
+    <origin xyz="-0.01417 0.0115 0.02399" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1416" upper="3.1416" effort="0.0" velocity="10.0"/>
+  </joint>
+  <joint name="fl_coupler_pin" type="revolute">
+    <parent link="fl_crank"/>
+    <child link="fl_coupler"/>
+    <origin xyz="0.03117 0.0186 0.01592" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1416" upper="3.1416" effort="0.0" velocity="10.0"/>
+  </joint>
+  <!-- LOOP fl_loop_coupler_bellcrank: revolute about y joining link fl_coupler at xyz="-0.03924 0 0.02967" and link fl_bellcrank at xyz="0.02994 -0.0065 0.01579" (not representable in URDF) -->
+  <!-- LOOP fl_loop_conrod_shin: revolute about y joining link fl_conrod at xyz="-0.12556 0 -0.08206" and link fl_shin at xyz="-0.02122 0.024 0.0339" (not representable in URDF) -->
+  <!-- ===== leg fr ===== -->
+  <joint name="fr_hip" type="revolute">
+    <parent link="base_link"/>
+    <child link="fr_thigh"/>
+    <origin xyz="0.16375 -0.15666 0.06004" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="5.88" velocity="6.0"/>
+  </joint>
+  <joint name="fr_knee" type="revolute">
+    <parent link="fr_thigh"/>
+    <child link="fr_shin"/>
+    <origin xyz="-0.02772 -0.00425 -0.14743" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1416" upper="3.1416" effort="0.0" velocity="10.0"/>
+  </joint>
+  <joint name="fr_drive" type="revolute">
+    <parent link="base_link"/>
+    <child link="fr_crank"/>
+    <origin xyz="0.20175 -0.14281 0.03025" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="5.88" velocity="6.0"/>
+  </joint>
+  <joint name="fr_bellcrank_pivot" type="revolute">
+    <parent link="base_link"/>
+    <child link="fr_bellcrank"/>
+    <origin xyz="0.16375 -0.17236 0.06004" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1416" upper="3.1416" effort="0.0" velocity="10.0"/>
+  </joint>
+  <joint name="fr_conrod_pin" type="revolute">
+    <parent link="fr_bellcrank"/>
+    <child link="fr_conrod"/>
+    <origin xyz="-0.02418 -0.00705 0.01385" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1416" upper="3.1416" effort="0.0" velocity="10.0"/>
+  </joint>
+  <joint name="fr_coupler_pin" type="revolute">
+    <parent link="fr_crank"/>
+    <child link="fr_coupler"/>
+    <origin xyz="0.01968 -0.018 0.02894" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1416" upper="3.1416" effort="0.0" velocity="10.0"/>
+  </joint>
+  <!-- LOOP fr_loop_coupler_bellcrank: revolute about y joining link fr_coupler at xyz="-0.03946 0 0.02938" and link fr_bellcrank at xyz="0.01822 0.01155 0.02853" (not representable in URDF) -->
+  <!-- LOOP fr_loop_conrod_shin: revolute about y joining link fr_conrod at xyz="-0.0399 0 -0.1446" and link fr_shin at xyz="-0.03636 -0.0185 0.01668" (not representable in URDF) -->
+  <!-- ===== leg rl ===== -->
+  <joint name="rl_hip" type="revolute">
+    <parent link="base_link"/>
+    <child link="rl_thigh"/>
+    <origin xyz="-0.20234 0.15706 0.06004" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="5.88" velocity="6.0"/>
+  </joint>
+  <joint name="rl_knee" type="revolute">
+    <parent link="rl_thigh"/>
+    <child link="rl_shin"/>
+    <origin xyz="-0.11851 -0.00174 -0.09199" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1416" upper="3.1416" effort="0.0" velocity="10.0"/>
+  </joint>
+  <joint name="rl_drive" type="revolute">
+    <parent link="base_link"/>
+    <child link="rl_crank"/>
+    <origin xyz="-0.16431 0.14299 0.03025" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="5.88" velocity="6.0"/>
+  </joint>
+  <joint name="rl_bellcrank_pivot" type="revolute">
+    <parent link="base_link"/>
+    <child link="rl_bellcrank"/>
+    <origin xyz="-0.20234 0.16803 0.06004" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1416" upper="3.1416" effort="0.0" velocity="10.0"/>
+  </joint>
+  <joint name="rl_conrod_pin" type="revolute">
+    <parent link="rl_bellcrank"/>
+    <child link="rl_conrod"/>
+    <origin xyz="-0.01421 0.01137 0.02399" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1416" upper="3.1416" effort="0.0" velocity="10.0"/>
+  </joint>
+  <joint name="rl_coupler_pin" type="revolute">
+    <parent link="rl_crank"/>
+    <child link="rl_coupler"/>
+    <origin xyz="0.03115 0.01857 0.01591" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1416" upper="3.1416" effort="0.0" velocity="10.0"/>
+  </joint>
+  <!-- LOOP rl_loop_coupler_bellcrank: revolute about y joining link rl_coupler at xyz="-0.03926 0 0.02968" and link rl_bellcrank at xyz="0.02992 -0.00647 0.0158" (not representable in URDF) -->
+  <!-- LOOP rl_loop_conrod_shin: revolute about y joining link rl_conrod at xyz="-0.12556 0 -0.08208" and link rl_shin at xyz="-0.02126 0.02408 0.0339" (not representable in URDF) -->
+  <!-- ===== leg rr ===== -->
+  <joint name="rr_hip" type="revolute">
+    <parent link="base_link"/>
+    <child link="rr_thigh"/>
+    <origin xyz="-0.20375 -0.1567 0.05974" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="5.88" velocity="6.0"/>
+  </joint>
+  <joint name="rr_knee" type="revolute">
+    <parent link="rr_thigh"/>
+    <child link="rr_shin"/>
+    <origin xyz="-0.05599 -0.00425 -0.13917" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1416" upper="3.1416" effort="0.0" velocity="10.0"/>
+  </joint>
+  <joint name="rr_drive" type="revolute">
+    <parent link="base_link"/>
+    <child link="rr_crank"/>
+    <origin xyz="-0.16575 -0.14285 0.02995" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="5.88" velocity="6.0"/>
+  </joint>
+  <joint name="rr_bellcrank_pivot" type="revolute">
+    <parent link="base_link"/>
+    <child link="rr_bellcrank"/>
+    <origin xyz="-0.20375 -0.1724 0.05974" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1416" upper="3.1416" effort="0.0" velocity="10.0"/>
+  </joint>
+  <joint name="rr_conrod_pin" type="revolute">
+    <parent link="rr_bellcrank"/>
+    <child link="rr_conrod"/>
+    <origin xyz="-0.02058 -0.00705 0.0188" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1416" upper="3.1416" effort="0.0" velocity="10.0"/>
+  </joint>
+  <joint name="rr_coupler_pin" type="revolute">
+    <parent link="rr_crank"/>
+    <child link="rr_coupler"/>
+    <origin xyz="0.02536 -0.018 0.02412" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1416" upper="3.1416" effort="0.0" velocity="10.0"/>
+  </joint>
+  <!-- LOOP rr_loop_coupler_bellcrank: revolute about y joining link rr_coupler at xyz="-0.03935 0 0.02953" and link rr_bellcrank at xyz="0.02401 0.01155 0.02386" (not representable in URDF) -->
+  <!-- LOOP rr_loop_conrod_shin: revolute about y joining link rr_conrod at xyz="-0.06743 0 -0.13399" and link rr_shin at xyz="-0.03202 -0.0185 0.02398" (not representable in URDF) -->
+  <!-- foot = centre of the rounded shin tip (tools/cad/add_feet.py) -->
+  <link name="fl_foot">
+    <inertial><mass value="0.001"/><inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8"/></inertial>
+    <collision><geometry><sphere radius="0.0110"/></geometry></collision>
+  </link>
+  <joint name="fl_foot_fixed" type="fixed">
+    <parent link="fl_shin"/>
+    <child link="fl_foot"/>
+    <origin xyz="0.09244 0 -0.11813" rpy="0 0 0"/>
+  </joint>
+  <!-- foot = centre of the rounded shin tip (tools/cad/add_feet.py) -->
+  <link name="fr_foot">
+    <inertial><mass value="0.001"/><inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8"/></inertial>
+    <collision><geometry><sphere radius="0.0110"/></geometry></collision>
+  </link>
+  <joint name="fr_foot_fixed" type="fixed">
+    <parent link="fr_shin"/>
+    <child link="fr_foot"/>
+    <origin xyz="0.14212 0 -0.04796" rpy="0 0 0"/>
+  </joint>
+  <!-- foot = centre of the rounded shin tip (tools/cad/add_feet.py) -->
+  <link name="rl_foot">
+    <inertial><mass value="0.001"/><inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8"/></inertial>
+    <collision><geometry><sphere radius="0.0110"/></geometry></collision>
+  </link>
+  <joint name="rl_foot_fixed" type="fixed">
+    <parent link="rl_shin"/>
+    <child link="rl_foot"/>
+    <origin xyz="0.09247 0 -0.11812" rpy="0 0 0"/>
+  </joint>
+  <!-- foot = centre of the rounded shin tip (tools/cad/add_feet.py) -->
+  <link name="rr_foot">
+    <inertial><mass value="0.001"/><inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8"/></inertial>
+    <collision><geometry><sphere radius="0.0110"/></geometry></collision>
+  </link>
+  <joint name="rr_foot_fixed" type="fixed">
+    <parent link="rr_shin"/>
+    <child link="rr_foot"/>
+    <origin xyz="0.12879 0 -0.07690" rpy="0 0 0"/>
+  </joint>
+</robot>

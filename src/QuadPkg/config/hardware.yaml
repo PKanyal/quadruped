@@ -1,0 +1,62 @@
+# Parameters for hardware_bridge (QuadPkg/hardware/bridge.py) -- REAL ROBOT ONLY.
+# servo_tool (`ros2 run QuadPkg servo_tool ...`) reads this file too.
+#
+#   Jetson/laptop --USB serial--> ESP32 (firmware/esp32_pwm_bridge) --8 GPIO pins, PWM--> 8 servos
+#
+# Servo order of EVERY list below (index 0..7):
+#   fl_hip, fl_drive, fr_hip, fr_drive, rl_hip, rl_drive, rr_hip, rr_drive
+#   hip   = servo that turns the thigh            (+ = leg swings FORWARD)
+#   drive = servo that turns the knee via linkage (+ = knee bends MORE)
+#
+#   pulse_us = center_us + offset_us + direction * servo_angle_deg * us_per_deg
+#   servo angle 0 = REFERENCE pose = standing: thigh 48 deg back, knee 96 deg, foot under the hip axis.
+#
+# Whole numbers (gpio_pin, offset_us, pulse_*) stay whole (no ".0"); decimals (direction,
+# center_us, us_per_deg) keep the ".0" -- ROS 2 is strict about types.
+# Lists must stay on ONE line: servo_tool rewrites offset_us / direction / calibrated in place.
+hardware_bridge:
+  ros__parameters:
+    # ---------------- connection ----------------
+    port: "/dev/ttyUSB0"       # ESP32 USB port:  ls /dev/ttyUSB* /dev/ttyACM*
+    baud: 921600               # must match HOST_BAUD in the firmware
+    state_hz: 20               # ESP32 -> Jetson status rate
+    watchdog_ms: 500           # ESP32: if the Jetson goes silent this long...
+    watchdog_outputs_off: false   # ...false = keep the last pulses (robot keeps standing), true = limp
+
+    # ---------------- wiring: which ESP32 GPIO drives which servo ----------------
+    # Your wiring (from servo_tool ping, Nov 2026). Order: fl_hip, fl_drive, fr_hip, fr_drive,
+    #    rl_hip, rl_drive, rr_hip, rr_drive.  Allowed: 4,13,14,16-19,21-23,25-27,32,33
+    #    (0,2,5,12,15 work but are boot "strapping" pins -> may twitch at reset; 6-11, 34-39, 1, 3 refused)
+    gpio_pin: [25, 26, 32, 33, 16, 17, 18, 19]
+    pwm_hz: 50                 # standard servo frame. Digital servos may allow more -- 50 is safe.
+
+    # ---------------- servo type ----------------
+    center_us: 1500.0          # middle of the servo travel
+    us_per_deg: 11.111         # 180-deg servos: 500..2500 us over 180 deg. (A 270-deg servo would be 7.407)
+    pulse_min_us: 500          # never send shorter / longer pulses than this (servo end stops)
+    pulse_max_us: 2500
+
+    # ---------------- calibration (servo_tool jog / calib write these) ----------------
+    direction: [-1.0, -1.0, 1.0, 1.0, -1.0, -1.0, 1.0, 1.0]
+    offset_us: [0, 56, 100, 56, -78, 0, -33, -133]
+    calibrated: true          # motors refuse to enable until servo_tool calib saved offsets
+
+    # ---------------- start-up (NO feedback: the bridge must ASSUME where the legs are) ----------------
+    # The robot is parked in this pose before you press M; enabling makes the servos jump to it.
+    # "sit" = the controller's crouch (sit_height), "stand" = reference pose, or [hip_deg, knee_deg].
+    start_pose: "sit"
+
+    # ---------------- motion safety ----------------
+    rate_hz: 50.0
+    max_velocity: 4.0          # rad/s slew limit per SERVO while running (gait needs <= 3)
+    enable_velocity: 0.5       # rad/s for the first enable_ramp_time seconds after enabling
+    enable_ramp_time: 5.0
+    auto_enable: false         # keep false: you must park the robot and press M yourself
+    outputs_off_on_exit: false # Ctrl-C: false = keep holding the pose (ESP32 watchdog holds), true = limp
+
+    # ---------------- health ----------------
+    min_voltage: 0.0           # warn below this. Only works with a voltage divider on VSENSE_PIN (firmware)
+
+    # ---------------- debug topics ----------------
+    debug_topics: true         # /debug/servo_command + /debug/joint_sent  (servo_monitor reads them)
+    debug_rate_hz: 10.0
