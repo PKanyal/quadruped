@@ -1,0 +1,29 @@
+# SIM ONLY -- loaded by mujoco.launch.py ON TOP of quad_params.yaml (only the keys below change).
+# robot.launch.py (the real robot) never reads this file.
+#
+# Top speed 0.08 m/s (the real robot's limit). Gait picked by a search in the MuJoCo sim
+# (180 gaits x 2 speeds, 12 s each, then robustness checks):
+#
+#   gait (duty / period / step height / lift)  0.04   0.08 | 0.08 w/ friction 0.9  1.5  soft servos | tilt
+#   0.75 / 1.2 s / 30 mm / 0      <- this file   96%    99% |                 100%   96%  98%         | 1.0 deg
+#   0.75 / 1.0 s / 20 mm / 0                     95%    98% |                  98%   95%  97%         | 0.7 deg
+#   0.65 / 1.2 s / 30 mm / 0.3                   98%    99% |                  97%   98%  90%         | 5.4 deg
+#   old sim gait 0.55 / 0.5 s / 35 mm            25%    65% |                  69%   86%  96%         | 4.8 deg
+#   real-robot gait 0.65 / 1.8 s (step cap 6 cm): 0.046 m/s at 0.08 (58%), tilt 6.9 deg
+#   (% = measured speed / commanded speed)
+#
+# Long stance (duty 0.75): 3+ feet are on the ground most of the time -> steady, little slip.
+# Stride at 0.08 m/s = 0.08 * 0.75 * 1.2 = 72 mm, so max_step_length must be >= 0.072
+# (the real robot's quad_params.yaml has 0.06; the 1.0 s variant above fits in 0.06).
+#
+# Commands <= cmd_deadband (0.02 m/s) count as "stop" -> drive with 0.04 / 0.08:
+#   ros2 run QuadPkg teleop --ros-args -p lin_step:=0.04
+quad_controller:
+  ros__parameters:
+    max_vx: 0.08
+    gait_period: 1.2
+    duty_factor: 0.75
+    step_height: 0.03
+    swing_lift_frac: 0.0
+    max_step_length: 0.08
+    max_lin_accel: 0.3

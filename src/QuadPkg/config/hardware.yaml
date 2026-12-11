@@ -17,7 +17,9 @@
 hardware_bridge:
   ros__parameters:
     # ---------------- connection ----------------
-    port: "/dev/ttyUSB0"       # ESP32 USB port:  ls /dev/ttyUSB* /dev/ttyACM*
+    port: "/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0"   # ESP32 (CH340 USB chip): this name never changes,
+                               # ttyUSB0/1 can swap when other USB-serial devices are plugged in. Was "/dev/ttyUSB0".
+                               # ESP32 board swapped for one with another USB chip?  ls -l /dev/serial/by-id/
     baud: 921600               # must match HOST_BAUD in the firmware
     state_hz: 20               # ESP32 -> Jetson status rate
     watchdog_ms: 500           # ESP32: if the Jetson goes silent this long...
@@ -27,7 +29,7 @@ hardware_bridge:
     # Your wiring (from servo_tool ping, Nov 2026). Order: fl_hip, fl_drive, fr_hip, fr_drive,
     #    rl_hip, rl_drive, rr_hip, rr_drive.  Allowed: 4,13,14,16-19,21-23,25-27,32,33
     #    (0,2,5,12,15 work but are boot "strapping" pins -> may twitch at reset; 6-11, 34-39, 1, 3 refused)
-    gpio_pin: [25, 26, 32, 33, 16, 17, 18, 19]
+    gpio_pin: [33, 25, 26, 32, 17, 5, 18, 19]
     pwm_hz: 50                 # standard servo frame. Digital servos may allow more -- 50 is safe.
 
     # ---------------- servo type ----------------
@@ -38,7 +40,7 @@ hardware_bridge:
 
     # ---------------- calibration (servo_tool jog / calib write these) ----------------
     direction: [-1.0, -1.0, 1.0, 1.0, -1.0, -1.0, 1.0, 1.0]
-    offset_us: [0, 56, 100, 56, -78, 0, -33, -133]
+    offset_us: [-167, 111, 0, -56, 333, 222, 333, 0]
     calibrated: true          # motors refuse to enable until servo_tool calib saved offsets
 
     # ---------------- start-up (NO feedback: the bridge must ASSUME where the legs are) ----------------

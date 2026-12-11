@@ -152,7 +152,7 @@ class Tool:
         if not lo - 1e-6 <= deg <= hi + 1e-6:
             print(f"!! {deg} deg is outside the servo's range {lo:.0f}..{hi:.0f} deg")
             return False
-        t = self.pulses.copy() if self.pulses is not None else np.full(8, self.map.center)
+        t = self.pulses.copy() if self.pulses is not None else self.ref_pulses()   # saved pose, not 90
         idx = range(8) if name.lower() == "all" else [servo_index(name)]
         for i in idx:
             t[i] = self.abs_to_pulse(deg)
@@ -170,6 +170,13 @@ class Tool:
     def teach(self, write):
         """Interactive: type angles, watch the robot, `save` = this pose is the standing zero."""
         print(TEACH_HELP.format(lo=self.abs_range()[0], hi=self.abs_range()[1]))
+        # teach starts from the SAVED standing pose (offset_us in hardware.yaml), not from 90 deg
+        if self.pulses is None:
+            print("loading the SAVED standing pose into all 8 servos (first move after power-up = jump)")
+            self.go(self.ref_pulses())
+        else:
+            print("servos are already holding a pose -- starting from that")
+        self.show()
         stop = threading.Event()
 
         def keep_alive():                     # keeps the ESP32 watchdog quiet while you think
@@ -203,6 +210,10 @@ class Tool:
                     if ok.startswith("y"):
                         self.setzero(write)
                         print("  next: `servo_tool jog <servo> 10` for every servo to check directions")
+                elif cmd == "load":
+                    self.go(self.ref_pulses())
+                    print("  back to the SAVED standing pose")
+                    self.show()
                 elif cmd == "limp":
                     self.link.outputs(False)
                     self.pulses = None
@@ -417,6 +428,7 @@ TEACH -- set the standing zero by angle. Robot on a box, feet free.
                   servo = fl_hip fl_drive fr_hip fr_drive rl_hip rl_drive rr_hip rr_drive  or 1..8
   all <deg>       every servo to that angle          e.g.  all 90
   show            list the current angle of every servo
+  load            go back to the SAVED standing pose (undo your changes)
   save            use the current pose as the STANDING ZERO (writes offset_us + calibrated: true)
   limp            outputs off        quit   leave (servos keep holding)
 The pose you save MUST be the standing pose: thigh 48 deg back from vertical, knee 96 deg,

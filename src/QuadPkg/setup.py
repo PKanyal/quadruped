@@ -33,8 +33,10 @@ setup(
         'console_scripts': [
             # ---- run the robot ----
             'controller = QuadPkg.gait.gait:main',            # gait brain (sim AND real)
+            'mujoco_sim = QuadPkg.sim.mujoco_sim:main',       # MuJoCo stand-in for bridge + servos
             'gait = QuadPkg.gait.gait:main',                  # old name, same node
             'teleop = QuadPkg.teleop.keyboard_teleop:main',   # keyboard driving
+            'joy_teleop = QuadPkg.teleop.joy_teleop:main',    # Xbox gamepad driving (needs joy_node)
             'hardware_bridge = QuadPkg.hardware.bridge:main',  # Jetson -> ESP32 -> 8 PWM servos
             # ---- setup ----
             'servo_tool = QuadPkg.hardware.servo_tool:main',  # ping|center|travel|calib|jog|ref|start|pulse|limp

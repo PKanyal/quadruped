@@ -1,0 +1,35 @@
+# Xbox gamepad (2.4 GHz USB dongle) -- started by:  ros2 launch QuadPkg robot.launch.py   (joy:=false = off)
+# Read from src/: no rebuild needed after editing, just relaunch.
+#
+#   START          motors ON  (park the robot in start_pose first!)
+#   BACK / XBOX    motors OFF (limp -- hold the robot)
+#   A stand    B sit    RB stop (also ends a hello early)
+#   Y hello with the front-RIGHT leg      X hello with the front-LEFT leg
+#   click RIGHT stick = shake hand (front-left paw, like keyboard H)
+#   hold LB + left stick : up/down = walk forward/back, left/right = turn
+#   D-pad up / down      : speed 100 / 75 / 50 / 25 %
+#
+# Find your pad's numbers:  ros2 topic echo /joy   -> press a button, the index that becomes 1 is its
+# number (counting from 0). Same for the sticks / d-pad in "axes".
+# Commands you can put on any button: stand sit stop shake hello hello_fl hello_fr motors_on motors_off faster slower
+joy_node:
+  ros__parameters:
+    device_id: 0               # first gamepad (/dev/input/js0)
+    deadzone: 0.05
+    autorepeat_rate: 20.0      # resend /joy at 20 Hz even when nothing changes
+    coalesce_interval_ms: 1
+
+joy_teleop:
+  ros__parameters:
+    axis_linear: 1             # left stick up/down
+    axis_angular: 0            # left stick left/right   (right stick on Xbox: 3)
+    scale_linear: 0.055        # m/s at full stick (= max_vx in quad_params.yaml)
+    scale_angular: 0.25        # rad/s at full stick (= max_wz)
+    deadzone: 0.15
+    deadman_button: 4          # LB must be held to walk. -1 = no deadman (not recommended)
+    joy_timeout: 0.5           # gamepad silent this long -> stop walking
+    start_speed: 1.0           # 0.25 / 0.5 / 0.75 / 1.0
+    # "button index:command"  (Xbox, Linux xpad: A0 B1 X2 Y3 LB4 RB5 BACK6 START7 XBOX8 LS9 RS10)
+    button_commands: ["7:motors_on", "6:motors_off", "8:motors_off", "0:stand", "1:sit", "5:stop", "3:hello_fr", "2:hello_fl", "10:shake"]
+    # "axis index:+ or -:command"  (Xbox d-pad: axis 7 = up(+)/down(-), axis 6 = left(+)/right(-))
+    axis_commands: ["7:+:faster", "7:-:slower"]

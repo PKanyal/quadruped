@@ -23,7 +23,9 @@ HELP = """
   T : stand up            G : crouch (sit)
   W / X : faster forward / backward
   Q / E (or A / D) : turn left / right   (no sideways walking: this robot has no hip roll)
-  SPACE : stop (zero velocity)
+  SPACE : stop (zero velocity; also ends a shake / hello early)
+  H : shake hand (from standing still; T or G puts the paw down early)
+  J : hello with the front-left leg    U : hello with the front-right leg
   M : motors ON  (real robot)  K : motors OFF / limp (real robot)
   CTRL-C: quit
 --------------------------------------------------
@@ -71,6 +73,16 @@ class KeyboardTeleop(Node):
             self.wz -= ang
         elif key == " ":
             self.vx = self.vy = self.wz = 0.0
+            self.mode_pub.publish(String(data="stop"))      # also ends a shake / hello early
+        elif key == "h":
+            self.vx = self.vy = self.wz = 0.0
+            self.mode_pub.publish(String(data="shake"))
+            print("-> shake hand (body slides back, front-LEFT paw up)")
+        elif key in ("j", "u"):
+            self.vx = self.vy = self.wz = 0.0
+            leg = "hello_fl" if key == "j" else "hello_fr"
+            self.mode_pub.publish(String(data=leg))
+            print(f"-> {leg} (starts when the robot stands still; SPACE / T / G stop it)")
         elif key == "m":
             self.enable_pub.publish(Bool(data=True))
             print("-> motors ON: legs jump to the parked start pose, then glide (robot must be parked!)")

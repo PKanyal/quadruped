@@ -117,6 +117,9 @@ class QuadControllerNode(Node):
             self.get_logger().info(f"state -> {self.ctrl.state}")
             self._last_state = self.ctrl.state
         self.state_pub.publish(String(data=self.ctrl.state))
+        if self.ctrl.trick_message:                     # shake hand started / refused / aborted
+            msg_text, self.ctrl.trick_message = self.ctrl.trick_message, None
+            (self.get_logger().warn if "refused" in msg_text else self.get_logger().info)(msg_text)
         if self.ctrl.unreachable_count:
             self.get_logger().warn(
                 f"{self.ctrl.unreachable_count} foot targets were out of reach (clamped)",

@@ -1,0 +1,29 @@
+# FAST GAIT -- 50 mm steps, top speed 0.10 m/s.
+# !! ABOVE the 0.08 m/s your team set as the real robot's limit. The sim can't fully model the real
+# !! servos under load: try it in the sim first, and on the robot only supported/carefully.
+# Loaded ON TOP of quad_params.yaml only when asked (other gait files unchanged):
+#     ros2 launch QuadPkg mujoco.launch.py gait:=fast       (MuJoCo sim)
+#     ros2 launch QuadPkg robot.launch.py gait:=fast        (real robot -- see warning)
+#
+# How fast can it go (MuJoCo, 50 mm steps, stride kept <= max_step_length 0.06 m)?
+#   target  stance/period  speed  roll    | worst of 3 rad/s servos, soft servos, friction 0.9/1.5
+#   0.08    0.75 / 1.0 s   0.082  1.5 deg |  turn -1.8 deg/10s  side  42 mm/m  roll 2.2 deg  (highstep50)
+#   0.10    0.75 / 0.8 s   0.101  1.1 deg |  turn -3.4 deg/10s  side  75 mm/m  roll 2.3 deg  <- THIS FILE
+#   0.12    0.65 / 0.7 s   0.117  0.8 deg |  turn -4.2 deg/10s  side  95 mm/m  roll 4.5 deg  (not robust)
+#   0.15    0.65 / 0.6 s   0.152  2.1 deg |  turn +5.7 deg/10s  side 138 mm/m  roll 6.0 deg  (not robust)
+# Above 0.10, slightly slower servos (3 rad/s) bring back the crooked, wobbly walk -> 0.10 is the
+# sim's robust maximum. Servo load: >4 rad/s asked in 40% of control ticks (0.08 gait: 28%).
+# Stride at 0.10 = 0.10 * 0.75 * 0.8 = 60 mm = max_step_length (not clipped).
+# Below ~0.05 m/s this short cycle shuffles a bit (0.04 cmd -> 0.040 measured, ok).
+#
+# Teleop: lin_step 0.05 -> W = 0.05, WW = 0.10:
+#     ros2 run QuadPkg teleop --ros-args -p lin_step:=0.05
+quad_controller:
+  ros__parameters:
+    gait_period: 0.8
+    duty_factor: 0.75
+    step_height: 0.05
+    support_push: 0.0075
+    max_vx: 0.10
+    step_scale_left: 1.0
+    step_scale_right: 1.0

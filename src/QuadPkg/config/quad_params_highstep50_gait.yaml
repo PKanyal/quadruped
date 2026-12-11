@@ -1,0 +1,24 @@
+# HIGH-STEP 50 mm GAIT -- like quad_params_highstep_gait.yaml (40 mm) but with 50 mm steps.
+# Loaded ON TOP of quad_params.yaml only when asked (other gait files unchanged):
+#     ros2 launch QuadPkg robot.launch.py gait:=highstep50      (real robot)
+#     ros2 launch QuadPkg mujoco.launch.py gait:=highstep50     (MuJoCo sim)
+#
+# MuJoCo, 25 s straight walks at 0.08 m/s (turn/side + = left):
+#                     real lift  speed   roll   | worst of: 3 rad/s servos, soft servos, friction 0.9/1.5
+#   40 mm (highstep)    39 mm    0.081   1.2 deg |  turn -2.0 deg/10s  side 44 mm/m  roll 1.3 deg
+#   50 mm (THIS FILE)   48 mm    0.082   1.5 deg |  turn -1.8 deg/10s  side 42 mm/m  roll 2.2 deg
+# Servo load: some joint is asked to move faster than 4 rad/s in 28% of control ticks (40 mm: 24%).
+# The bridge (hardware.yaml max_velocity 4.0) smooths that, so feet still lift ~45-48 mm, but the
+# swing servos run flat out more often -> watch for heat.
+#
+# Period 1.0 s, stance 0.75, support_push 0.0075, max 0.08 m/s; toe-lift 0.30 and max_step_length
+# 0.06 from quad_params.yaml. Real robot curves: step_scale_left / step_scale_right 1.05.
+quad_controller:
+  ros__parameters:
+    gait_period: 1.0
+    duty_factor: 0.75
+    step_height: 0.05
+    support_push: 0.0075
+    max_vx: 0.08
+    step_scale_left: 1.0
+    step_scale_right: 1.0

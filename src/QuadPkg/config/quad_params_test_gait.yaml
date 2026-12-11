@@ -1,0 +1,31 @@
+# TEST GAIT for the real robot -- loaded ON TOP of quad_params.yaml only when you ask for it:
+#     ros2 launch QuadPkg robot.launch.py gait:=test        (real robot)
+#     ros2 launch QuadPkg mujoco.launch.py gait:=test       (same profile in the MuJoCo sim)
+# Plain `ros2 launch QuadPkg robot.launch.py` does NOT read this file.
+#
+# Only TWO changes vs quad_params.yaml; everything else (stance 0.65, step height 25 mm,
+# swing_lift_frac 0.30, support_push 0.015, max_lin_accel 0.15, max_step_length 0.06, stand pose)
+# stays exactly as tuned on the robot:
+#     gait_period  1.8 -> 1.0 s     faster steps instead of longer ones
+#     max_vx     0.055 -> 0.08 m/s  team's top speed
+# Stride at 0.08 m/s = 0.08 * 0.65 * 1.0 = 52 mm  (< max_step_length 60 mm: never clipped).
+# Swing (foot in the air) = 0.35 s instead of 0.63 s.
+#
+# MuJoCo results (12 s per run; % = measured / commanded speed):
+#                         0.04   0.08 | 0.08 with friction 0.9  1.5  soft servos | tilt   veer
+#   this file              97%    98% |                    95%  98%   98%        | 1.7 deg 0.7 deg
+#   quad_params.yaml now   92%    58% |                    55%  60%   57%        | 7.3 deg 11.8 deg
+# (sim servos/floor are estimates -- follow the step-by-step test in docs below)
+#
+# REAL-ROBOT TEST, in this order -- stop at the first problem:
+#   1. Support the robot (stand / hold). Launch with gait:=test, M, T. Teleop with lin_step 0.04:
+#        ros2 run QuadPkg teleop --ros-args -p lin_step:=0.04
+#   2. Legs in the air: W once (0.04). Watch both diagonals swing cleanly, no servo buzzing. SPACE.
+#   3. On the floor, W once (0.04) for ~10 s. Feet lift (no scraping), body level, goes straight.
+#   4. W again (0.08) for ~10 s. Same checks. Feel the servos afterwards: hot = stop.
+#   5. Q/E turns at 0.04. G to sit, K only while holding the robot.
+#   If it stumbles: SPACE (stop), then G (sit). Go back to the normal gait: launch without gait:=test.
+quad_controller:
+  ros__parameters:
+    gait_period: 1.0
+    max_vx: 0.08

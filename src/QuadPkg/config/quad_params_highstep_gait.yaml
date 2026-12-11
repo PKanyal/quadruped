@@ -1,0 +1,29 @@
+# HIGH-STEP GAIT -- the steady gait (quad_params_steady_gait.yaml) with 40 mm steps instead of 20 mm:
+# twice the toe clearance (cables, rugs, uneven floor), a little more wobble. Loaded ON TOP of
+# quad_params.yaml only when asked (quad_params / test / steady files are unchanged):
+#     ros2 launch QuadPkg robot.launch.py gait:=highstep      (real robot)
+#     ros2 launch QuadPkg mujoco.launch.py gait:=highstep     (MuJoCo sim)
+#
+# Step-height sweep on the steady gait (MuJoCo, 25 s straight walks; turn/side + = left):
+#   step_height  real lift  speed@0.08  turn/10s  side/metre  wobble roll  pitch
+#      20 mm      20 mm       0.081     +0.2 deg     +5 mm      0.9 deg   0.7 deg   (steady file)
+#      30 mm      30 mm       0.081     -0.7 deg    -16 mm      1.4 deg   0.9 deg
+#      40 mm      39 mm       0.081     -0.9 deg    -18 mm      1.6 deg   1.0 deg   <- THIS FILE
+#      50 mm      49 mm       0.082     -0.7 deg    -12 mm      2.2 deg   1.4 deg
+#   quad_params.yaml (25 mm) 0.046     +5.8 deg   +188 mm      8.2 deg   5.1 deg
+# 40 mm with soft servos / friction 0.9: speed >= 0.079, roll <= 1.3 deg, side <= 31 mm/m.
+# All heights up to 50 mm are reachable by the legs (0 IK misses). Want more/less: edit step_height.
+#
+# Same gait as the steady file otherwise (period 1.0 s, stance 0.75, support_push 0.0075, max 0.08 m/s,
+# toe-lift swing_lift_frac 0.30 and max_step_length 0.06 from quad_params.yaml).
+# Real robot: curves LEFT -> step_scale_left 1.05, curves RIGHT -> step_scale_right 1.05.
+# Higher steps = the swing servos work harder: after 0.08 m/s for ~10 s, feel them (hot = stop).
+quad_controller:
+  ros__parameters:
+    gait_period: 1.0
+    duty_factor: 0.75
+    step_height: 0.04
+    support_push: 0.0075
+    max_vx: 0.08
+    step_scale_left: 1.0
+    step_scale_right: 1.0
