@@ -1,7 +1,7 @@
-# rusi_dawg -- real robot commands
+# Real robot commands (cheat-sheet; full guide in README.md)
 
-Every new terminal on the Orin already loads ROS + rusi_dawg (`~/.bashrc`). Check with
-`ros2 pkg prefix QuadPkg` -> must print `/home/orin/rusi_dawg/install/QuadPkg`.
+Every new terminal on the Orin already loads ROS + this workspace (`~/.bashrc`). Check with
+`ros2 pkg prefix QuadPkg` -> must print `~/quadruped/install/QuadPkg`.
 
 Only ONE robot launch at a time (one program can own the ESP32 on /dev/ttyUSB0).
 Never run `mujoco.launch.py` on the same ROS network while the robot runs -- give the sim its own:
@@ -70,7 +70,7 @@ Trouble: **SPACE**, then **G**. During the shake, **T** or **G** puts the paw do
 6. **G** to sit, **K** only while holding it, Ctrl-C.
 
 ## Tuning (edit the yaml, Ctrl-C the launch, start it again -- no rebuild)
-Files: `~/rusi_dawg/src/QuadPkg/config/quad_params_<gait>_gait.yaml`
+Files: `~/quadruped/src/QuadPkg/config/quad_params_<gait>_gait.yaml`
 - curves LEFT -> `step_scale_left: 1.05` (1.10 ...); curves RIGHT -> `step_scale_right: 1.05`
 - toes scrape -> higher `step_height`
 - hello tips toward the waving leg -> `hello_shift_x: 0.06` / `hello_roll: 0.02`
